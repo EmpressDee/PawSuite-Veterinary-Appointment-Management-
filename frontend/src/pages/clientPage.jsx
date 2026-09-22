@@ -32,7 +32,7 @@ export default function Clients() {
       </header>
 
       <main className="clients-container">
-        {/* <CreateClient/> */}
+        <CreateClient/>
         {clients.map((client) => (
           <div key={client._id} className="client-card">
             <div className="client-avatar">
