@@ -59,7 +59,8 @@ export default function CreateClient() {
             key={client.id}
             {client.firstName}
             {client.lastName}
-            
+            {client.email}
+            {client.phone}
             </div>;
       })}
     </>
