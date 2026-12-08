@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import Client from "../models/Client.js";
 import Pet from "../models/Pet.js";
@@ -90,79 +90,79 @@ const dataDB = async () => {
         name: "Bluey",  
         species: "cat",
         breed: "Ragdoll",
-        owner: clients[1]._id,
+        clientId: clients[1]._id,
       },
       {
         name: "Coco Chanel",
         species: "dog",
         breed: "Bichon Frise",
-        owner: clients[0]._id,
+        clientId: clients[0]._id,
       },
       {
         name: "Reptar",
         species: "reptile",
         breed: "Iguana",
-        owner: clients[4]._id,
+        clientId: clients[4]._id,
       },
       {
         name: "Mr Darcy",
         species: "cat",
         breed: "Bengal",
-        owner: clients[10]._id,
+        clientId: clients[10]._id,
       },
       {
         name: "Luna",
         species: "dog",
         breed: "Daschund",
-        owner: clients[2]._id,
+        clientId: clients[2]._id,
       },
       {
         name: "Appa",
         species: "reptile",
         breed: "Leopard Gecko",
-        owner: clients[3]._id,
+        clientId: clients[3]._id,
       },
       {
         name: "Cotton",
         species: "cat",
         breed: "Persian",
-        owner: clients[0]._id,
+        clientId: clients[0]._id,
       },
       {
         name: "Biscuit",
         species: "dog",
         breed: "Poodle",
-        owner: clients[2]._id,
+        clientId: clients[2]._id,
       },
        {
         name: "Fluffers",
         species: "rabbit",
         breed: "dwarf",
-        owner: clients[5]._id,
+        clientId: clients[5]._id,
       },
        {
         name: "Butterfree",
         species: "cat",
         breed: "DSH",
-        owner: clients[7]._id,
+        clientId: clients[7]._id,
       },
        {
         name: "Biggie",
         species: "dog",
         breed: "Rottweiler",
-        owner: clients[8]._id,
+       clientId: clients[8]._id,
       },
        {
         name: "Smaug",
         species: "reptile",
         breed: "Bearded Dragon",
-        owner: clients[6]._id,
+        clientId: clients[6]._id,
       },
        {
         name: "Popcorn",
         species: "rabbit",
         breed: "English Angora",
-        owner: clients[9]._id,
+        clientId: clients[9]._id,
       },
     ]);
 
@@ -183,7 +183,7 @@ const dataDB = async () => {
     visitType: "Wellness/Vaccines",
     reason: "Annual checkup",
     pet: pets[0]._id,
-    client: pets[0].owner,
+    client: pets[0].clientId,
     status: "Planned",
   },
   {
@@ -191,7 +191,7 @@ const dataDB = async () => {
     visitType: "Wellness/Vaccines",
     reason: "Vaccination",
     pet: pets[1]._id,
-    client: pets[1].owner,
+    client: pets[1].clientId,
     status: "Confirmed",
   },
   {
@@ -199,7 +199,7 @@ const dataDB = async () => {
     visitType: "Nurse",
     reason: "Nail trim",
     pet: pets[2]._id,
-    client: pets[2].owner,
+    client: pets[2].clientId,
     status: "Planned",
   },
   {
@@ -207,7 +207,7 @@ const dataDB = async () => {
     reason: "Skin issue follow-up",
     visitType: "Sick",
     pet: pets[3]._id,
-    client: pets[3].owner,
+    client: pets[3].clientId,
     status: "Cancelled",
   },
   {
@@ -215,7 +215,7 @@ const dataDB = async () => {
     reason: "Spay/neuter consult",
     visitType: "Wellness/Vaccines",
     pet: pets[4]._id,
-    client: pets[4].owner,
+    client: pets[4].clientId,
     status: "Planned",
   },
   {
@@ -223,7 +223,7 @@ const dataDB = async () => {
     reason: "Bloodwork",
     visitType: "Nurse",
     pet: pets[5]._id,
-    client: pets[5].owner,
+    client: pets[5].clientId,
     status: "Confirmed",
   },
   {
@@ -231,7 +231,7 @@ const dataDB = async () => {
     reason: "Shedding check",
     visitType: "Sick",
     pet: pets[6]._id,
-    client: pets[6].owner,
+    client: pets[6].clientId,
     status: "Planned",
   },
   {
@@ -239,7 +239,7 @@ const dataDB = async () => {
     reason: "Ear infection",
     visitType: "Sick",
     pet: pets[7]._id,
-    client: pets[7].owner,
+    client: pets[7].clientId,
     status: "Planned",
   },
    {
@@ -247,7 +247,7 @@ const dataDB = async () => {
     reason: "Not eating",
     visitType: "Sick",
     pet: pets[9]._id,
-    client: pets[9].owner,
+    client: pets[9].clientId,
     status: "Planned",
   },
    {
@@ -255,7 +255,7 @@ const dataDB = async () => {
     reason: "post op check",
     visitType: "Recheck",
     pet: pets[10]._id,
-    client: pets[10].owner,
+    client: pets[10].clientId,
     status: "Cancelled",
   },
    {
@@ -263,7 +263,7 @@ const dataDB = async () => {
     reason: "Annual visit",
     visitType: "Wellness/Vaccines",
     pet: pets[11]._id,
-    client: pets[11].owner,
+    client: pets[11].clientId,
     status: "Confirmed",
   },
    {
@@ -271,7 +271,7 @@ const dataDB = async () => {
     reason: "teeth trim",
     visitType: "Nurse",
     pet: pets[12]._id,
-    client: pets[12].owner,
+    client: pets[12].clientId,
     status: "Cancelled",
   },
 ]);
