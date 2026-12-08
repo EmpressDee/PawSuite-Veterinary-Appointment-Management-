@@ -15,11 +15,11 @@ export const getAllPets = async (req,res,next) => {
 // GET id
 export const getPetById = async (req,res,next) => {
     try {
-        const petId = await Pet.findById(req.params.id)
+        const pet = await Pet.findById(req.params.id)
         if (!pet) {
             return res.status(404).json({ message: "Not Found"})
         }
-        res.status(200).json(petId);
+        res.status(200).json(pet);
     } catch (err) {
         next(err);
     }
