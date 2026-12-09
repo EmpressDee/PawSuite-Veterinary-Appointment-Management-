@@ -7,7 +7,7 @@ export const protect = async (req, res, next) => {
   const authHeader = req.headers.authorization;
 
   if (authHeader && authHeader.startsWith("Bearer ")) {
-    token = authHeader.split("")[1];
+    token = authHeader.split(" ")[1];
   }
 
   if (!token) {
@@ -15,6 +15,7 @@ export const protect = async (req, res, next) => {
   }
 
   try {
+    // console.log("token check:", token);
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = await User.findById(decoded.id);
 
@@ -24,6 +25,7 @@ export const protect = async (req, res, next) => {
 
     next();
   } catch (err) {
+    console.log(err)
     return res.status(401).json({ message: "Not authorized, token invalid or expired" });
   }
 };
