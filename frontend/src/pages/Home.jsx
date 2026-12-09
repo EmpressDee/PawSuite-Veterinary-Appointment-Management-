@@ -6,7 +6,7 @@ import SearchBar from "../components/SearchBar.jsx";
 import NavBar from "../components/NavBar.jsx";
 import { Dog, Cat, Rabbit, PawPrint } from "lucide-react";
 import { Link } from "react-router";
-// import ApptCalendar from "../components/calendar.jsx";
+//  import ApptCalendar from "../components/calendar.jsx";
 
 function HomePage() {
   const [appointments, setAppointments] = useState([]);

@@ -17,7 +17,10 @@ export function AuthProvider({ children }) {
     }
     fetchCurrentUser()
       .then(setUser)
-      .catch(() => localStorage.removeItem('token'))
+      .catch((err) => {
+        console.log(err)
+        localStorage.removeItem('token')
+      })
       .finally(() => setLoading(false));
   }, []);
 
