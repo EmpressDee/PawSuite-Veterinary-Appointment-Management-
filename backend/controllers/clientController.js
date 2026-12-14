@@ -58,9 +58,9 @@ export const deleteClient = async (req,res,next) => {
         const apptCount = await Appointment.countDocuments({client: id});
 
         if (petCount > 0 || apptCount > 0){
-            return res.status(409).json({ message:` ${petCount} pet(s), ${apptCount} appointment(s) linked to client.`})
+            return res.status(409).json({ message:`${petCount} pet(s), ${apptCount} appointment(s) linked to client.`})
         }
-        const deletedClient = await Client.findByIdAndDelete(req.params.id);
+        const deletedClient = await Client.findByIdAndDelete(id);
         if (!deletedClient) {
             return res.status(404).json({ message: "Not found"});
         }
