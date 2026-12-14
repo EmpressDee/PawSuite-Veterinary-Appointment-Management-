@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { getClients } from "../api/clients";
 import { Mail, Phone } from "lucide-react";
 import CreateClient from "./CreateClient";
+import { deleteClient } from "../api/clients";
 
 export default function Clients() {
   const [clients, setClients] = useState([]);
@@ -22,6 +23,17 @@ export default function Clients() {
     }
     loadClients();
   }, []);
+
+  async function handleDelete(id) {
+    if (!window.confirm("Are you sure you want to delete?"))
+      return;
+    try{
+      await deleteClient(id);
+      setClients((prev) => prev.filter((c) => cd._id));
+    } catch (err) {
+      setError(err.response)
+    }
+  }
 
   return (
     <div className="app">
