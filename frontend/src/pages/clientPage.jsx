@@ -25,13 +25,13 @@ export default function Clients() {
   }, []);
 
   async function handleDelete(id) {
-    if (!window.confirm("Are you sure you want to delete?"))
+    if (!window.confirm("Are you sure you want to delete?")) //clicking cancel exits early
       return;
     try{
-      await deleteClient(id);
-      setClients((prev) => prev.filter((c) => id !== c._id)); // comparies id that was passed w/ current. keeps what doesnt match
+      await deleteClient(id); //sends DELETE /api/clients/:id
+      setClients((prev) => prev.filter((c) => id !== c._id)); // compares id that was passed w/ current. keeps what doesnt match
     } catch (err) {
-      setError(err.response?.data?.message || err.message); // ?- optional chaining
+      setError(err.response?.data?.message || err.message); // ?- optional chaining; shows backend 409 message
     }
   }
 
@@ -61,6 +61,9 @@ export default function Clients() {
               <p className="client-detail">
                 <Phone size={14} /> {client.phone}
               </p>
+              {/* <button className="delete=bttn"
+              onClick={}
+              </button> */}
             </div>
           </div>
         ))}
