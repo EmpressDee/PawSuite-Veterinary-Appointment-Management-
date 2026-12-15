@@ -1,9 +1,9 @@
 import "./clients.css";
 import { useState, useEffect } from "react";
-import { getClients } from "../api/clients";
-import { Mail, Phone } from "lucide-react";
+import { getClients, deleteClient } from "../api/clients";
+import { Mail, Phone, Trash2 } from "lucide-react";
 import CreateClient from "./CreateClient";
-import { deleteClient } from "../api/clients";
+
 
 export default function Clients() {
   const [clients, setClients] = useState([]);
@@ -29,9 +29,9 @@ export default function Clients() {
       return;
     try{
       await deleteClient(id);
-      setClients((prev) => prev.filter((c) => cd._id));
+      setClients((prev) => prev.filter((c) => id !== c._id)); // comparies id that was passed w/ current. keeps what doesnt match
     } catch (err) {
-      setError(err.response)
+      setError(err.response?.data?.message || err.message); // ?- optional chaining
     }
   }
 
