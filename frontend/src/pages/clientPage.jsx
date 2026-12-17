@@ -61,9 +61,10 @@ export default function Clients() {
               <p className="client-detail">
                 <Phone size={14} /> {client.phone}
               </p>
-              {/* <button className="delete=bttn"
-              onClick={}
-              </button> */}
+              <button className="delete=bttn"
+              onClick={() => handleDelete(client._id)}>
+                <Trash2 size={16} /> Delete
+              </button>
             </div>
           </div>
         ))}
