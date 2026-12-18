@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { createClient } from "../api/clients";
 
 export default function CreateClient() {
-  const [clients, setClients] = useState([]);
+  // const [clients, setClients] = useState([]);
   const [clientForm, setClientForm] = useState({});
 
   function handleChange(e) {
