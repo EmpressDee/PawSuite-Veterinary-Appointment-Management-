@@ -45,6 +45,7 @@ export default function Clients() {
 
       <main className="clients-container">
         <CreateClient/>
+        {/* {error && } */}
         {clients.map((client) => (
           <div key={client._id} className="client-card">
             <div className="client-avatar">
@@ -61,10 +62,12 @@ export default function Clients() {
               <p className="client-detail">
                 <Phone size={14} /> {client.phone}
               </p>
-              <button className="delete=bttn"
-              onClick={() => handleDelete(client._id)}>
+
+              <button className="delete-bttn" 
+              onClick={() => handleDelete(client._id)}> 
                 <Trash2 size={16} /> Delete
               </button>
+              
             </div>
           </div>
         ))}
